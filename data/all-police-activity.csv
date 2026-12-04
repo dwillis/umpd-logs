@@ -335,8 +335,8 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2025-00063012,2025-03-14 21:00:00,2025-03-16 12:52:00,Assist Other Agency,CBE,4300 block of Knox Rd
 2025-00063172,2025-03-16 16:04:00,2025-03-16 16:04:00,Recovered Stolen Property,Arrest,7500 block of Mowatt Ln
 2025-00063422,2025-03-16 21:24:00,2025-03-16 23:10:00,Dept Property Damage/Loss,CBE,Stanley R. Zupnick Hall at 8184 Paint Branch Dr
-2025-00063613,2025-03-17 01:29:00,2025-03-17 01:29:00,DWI/DUI,Arrest,Adelphi Rd
 2025-00063612,2025-03-17 01:29:00,2025-03-17 01:29:00,DWI/DUI,Arrest,University Blvd
+2025-00063613,2025-03-17 01:29:00,2025-03-17 01:29:00,DWI/DUI,Arrest,Adelphi Rd
 2025-00063978,2025-03-17 12:43:00,2025-03-17 12:43:00,Damage to State Property,CBE,7500 block of Baltimore Ave
 2025-00064495,2025-03-17 22:54:00,2025-03-17 22:54:00,DWI/DUI,Arrest,University Blvd
 2025-00065844,2025-03-19 11:38:00,2025-03-19 11:41:00,Injured/Sick Person,CBE,7300 block of Baltimore Ave
@@ -3535,7 +3535,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00287670,2026-10-29 21:42:00,2026-10-29 21:44:00,Damage to State Property,CBE,Campus Dr
 2026-00287677,2026-10-29 22:30:00,2026-10-29 22:30:00,Injured/Sick Person,CBE,Baltimore Ave
 2026-00287689,2026-10-30 00:17:00,2026-10-30 00:17:00,DWI/DUI,Arrest,7200 block of Baltimore Ave
-2026-00288146,2026-10-29 17:00:00,2026-10-30 08:55:00,Theft from Auto,Active/Pending,3400 block of Tulane Dr
+2026-00288146,2026-10-29 17:00:00,2026-10-30 08:55:00,Theft from Auto,Investigation Pending,3400 block of Tulane Dr
 2026-00288557,2026-10-30 22:24:00,2026-10-30 22:24:00,Injured/Sick Person,CBE,8000 block of La Plata Dr
 2026-00288566,2026-10-30 22:51:00,2026-10-30 22:51:00,Alcohol Violation,Arrest,Lot F
 2026-00288641,2026-10-31 00:09:00,2026-10-31 00:09:00,Emergency Petition,CBE,8000 block of La Plata Dr
@@ -3573,6 +3573,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00290913,2026-11-01 00:00:00,2026-11-02 20:57:00,Suspicious Person/Auto,Active/Pending,8000 block of La Plata Dr
 2026-00290984,2026-11-02 23:37:00,2026-11-02 23:37:00,Warrant/Summons Service,Arrest,Paint Branch Dr
 2026-00291388,2026-11-02 18:30:00,2026-11-03 09:35:00,Vandalism,Investigation Pending,Cambridge Quad
+2026-00291424,2026-11-03 10:12:00,2026-11-03 10:16:00,Police Information,Active/Pending,7500 block of Baltimore Ave
 2026-00291491,2026-11-03 13:27:00,2026-11-03 13:27:00,Injured/Sick Person,CBE,4100 block of Library Ln
 2026-00291504,2026-10-28 22:00:00,2026-11-03 14:02:00,Theft,Investigation Pending,3400 block of Tulane Dr
 2026-00291509,2026-11-03 14:20:00,2026-11-03 14:32:00,Injured/Sick Person,CBE,3900 block of Campus Dr
