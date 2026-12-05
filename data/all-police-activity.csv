@@ -682,8 +682,8 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2025-00120365,2025-05-18 10:00:00,2025-05-19 09:20:00,Theft,Investigation Pending,4600 block of Rossborough Ln
 2025-00103454,2025-05-17 12:00:00,2025-05-19 14:21:00,Theft,Active/Pending,4300 block of Chapel Ln
 2025-00103455,2025-05-19 08:00:00,2025-05-19 14:33:00,Theft,Active/Pending,Lot 1b
-2025-00103456,2025-05-19 14:56:00,2025-05-19 14:56:00,DWI/DUI,Arrest,Baltimore Ave
 2025-00103457,2025-05-19 14:56:00,2025-05-19 14:56:00,DWI/DUI,Arrest,University Blvd / Stadium Dr
+2025-00103456,2025-05-19 14:56:00,2025-05-19 14:56:00,DWI/DUI,Arrest,Baltimore Ave
 2025-00120934,2025-05-10 00:00:00,2025-05-19 23:03:00,Damage to State Property,CBE,3900 block of Campus Dr
 2025-00121280,2025-05-20 03:13:00,2025-05-20 06:56:00,Theft,Investigation Pending,Lot 4a
 2025-00121421,2023-06-08 12:00:00,2025-05-20 09:51:00,Fraud,Active/Pending,5600 block of Rivertech Ct
@@ -2889,8 +2889,8 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00198016,2026-07-25 00:29:00,2026-07-25 00:29:00,DWI/DUI,Arrest,University Blvd
 2026-00198197,2026-07-25 03:52:00,2026-07-25 03:52:00,DWI/DUI,Arrest,7600 block of Baltimore Ave
 2026-00198882,2026-07-26 00:19:00,2026-07-26 00:19:00,DWI/DUI,Arrest,Metzerott Rd
-2026-00198970,2026-07-26 01:45:00,2026-07-26 01:45:00,DWI/DUI,Arrest,University Blvd
 2026-00200996,2026-07-26 01:45:00,2026-07-26 01:45:00,Disorderly Conduct,Arrest,University Blvd
+2026-00198970,2026-07-26 01:45:00,2026-07-26 01:45:00,DWI/DUI,Arrest,University Blvd
 2026-00199411,2026-07-26 14:30:00,2026-07-26 14:39:00,Fire,CBE,UMGC Hotel at 348 Ehrensberger Dr
 2026-00200065,2026-07-27 02:41:00,2026-07-27 02:41:00,DWI/DUI,Arrest,University Blvd
 2026-00201010,2026-07-27 21:00:00,2026-07-27 22:13:00,Other Incident,CBE,3800 block of Stadium Dr
@@ -3317,10 +3317,10 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00262939,2026-09-29 13:30:00,2026-09-30 16:40:00,Fraud,Active/Pending,4200 block of Lehigh Rd
 2026-00262965,2026-09-30 16:30:00,2026-09-30 17:37:00,Other Incident,CBE,4200 block of Fieldhouse Dr
 2026-00262997,2026-09-30 10:30:00,2026-09-30 18:20:00,Suspicious Activity,Active/Pending,3900 block of Campus Dr
-2026-00263087,2026-09-30 20:00:00,2026-09-30 20:48:00,Theft,Active/Pending,3900 block of Campus Dr
+2026-00263087,2026-09-30 20:00:00,2026-09-30 20:48:00,Theft,Investigation Pending,3900 block of Campus Dr
 2026-00263097,2026-09-30 20:54:00,2026-09-30 21:09:00,Theft,Summons Issued,6800 block of Preinkert Dr
 2026-00263335,2026-09-30 23:40:00,2026-10-01 00:42:00,Trespassing,Arrest,4100 block of Campus Dr
-2026-00263787,2026-09-29 14:00:00,2026-10-01 15:09:00,Theft,Active/Pending,4100 block of Campus Dr
+2026-00263787,2026-09-29 14:00:00,2026-10-01 15:09:00,Theft,Arrest,4100 block of Campus Dr
 2026-00263809,2026-10-01 16:00:00,2026-10-01 16:28:00,Injured/Sick Person,CBE,3900 block of Campus Dr
 2026-00263930,2026-09-27 12:00:00,2026-10-01 19:19:00,Stolen Motor Vehicle,Active/Pending,Lot 11b
 2026-00264058,2026-10-01 23:00:00,2026-10-01 23:10:00,Injured/Sick Person,CBE,7400 block of Baltimore Ave
@@ -3410,7 +3410,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00275382,2026-10-14 17:30:00,2026-10-14 17:34:00,Injured/Sick Person,CBE,Baltimore Ave
 2026-00275386,2026-10-14 17:50:00,2026-10-14 17:50:00,Injured/Sick Person,CBE,7700 block of Alumni Dr
 2026-00275414,2026-10-14 18:20:00,2026-10-14 19:12:00,Dept Property Damage/Loss,CBE,S 495 / W Landover Rd
-2026-00275421,2026-10-14 18:20:00,2026-10-14 19:23:00,Theft,Active/Pending,4100 block of Stadium Dr
+2026-00275421,2026-10-14 18:20:00,2026-10-14 19:23:00,Theft,Investigation Pending,4100 block of Stadium Dr
 2026-00275443,2026-10-12 19:00:00,2026-10-14 20:59:00,Theft,Investigation Pending,4400 block of Lehigh Rd
 2026-00275668,2026-10-14 20:00:00,2026-10-15 00:23:00,Theft,Investigation Pending,7600 block of Mowatt Ln
 2026-00275707,2026-10-15 00:56:00,2026-10-15 00:56:00,Injured/Sick Person,CBE,7800 block of Regents Dr
@@ -3456,7 +3456,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00278451,2026-10-17 23:44:00,2026-10-18 05:32:00,Warrant/Summons Service,Arrest,University Blvd
 2026-00278759,2026-10-17 13:00:00,2026-10-18 10:47:00,Theft,Active/Pending,7800 block of Alumni Dr
 2026-00278839,2026-10-18 14:19:00,2026-10-18 14:19:00,Injured/Sick Person,CBE,4200 block of Valley Dr
-2026-00279030,2026-10-18 16:50:00,2026-10-18 19:11:00,Theft,Active/Pending,4100 block of Stadium Dr
+2026-00279030,2026-10-18 16:50:00,2026-10-18 19:11:00,Theft,Investigation Pending,4100 block of Stadium Dr
 2026-00279044,2026-10-18 03:09:00,2026-10-18 19:47:00,Theft,Active/Pending,7500 block of Baltimore Ave
 2026-00279100,2026-10-19 22:15:00,2026-10-18 22:42:00,Indecent Exposure,Arrest,Baltimore Ave
 2026-00279485,2026-10-16 19:00:00,2026-10-19 08:15:00,Vandalism,Investigation Pending,7800 block of Alumni Dr
@@ -3667,6 +3667,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00302006,2026-11-14 22:15:00,2026-11-14 22:16:00,Alcohol Violation,CBE,3900 block of Denton Service Ln
 2026-00302171,2026-11-15 01:45:00,2026-11-15 01:57:00,Assist Other Agency,CBE,8400 block of Baltimore Ave
 2026-00302172,2026-11-15 02:05:00,2026-11-15 02:05:00,DWI/DUI,Arrest,University Blvd
+2026-00302276,2026-11-15 05:10:00,2026-11-15 08:41:00,Accident,CBE,Lot Z
 2026-00302741,2026-11-15 16:00:00,2026-11-15 19:14:00,Theft,Active/Pending,7500 block of Yale Ave
 2026-00302837,2026-11-15 22:50:00,2026-11-15 23:04:00,Assist Other Agency,CBE,5000 block of Berwyn Rd
 2026-00302877,2026-11-15 23:23:00,2026-11-15 23:43:00,Assist Other Agency,CBE,4700 block of Lakeland Rd
@@ -3721,6 +3722,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00309555,2026-11-23 12:06:00,2026-11-23 12:06:00,Injured/Sick Person,CBE,4400 block of Stadium Dr
 2026-00309879,2026-11-13 20:00:00,2026-11-23 16:44:00,Theft,Active/Pending,7500 block of Mowatt Ln
 2026-00310198,2026-11-23 16:00:00,2026-11-23 23:41:00,Theft,Active/Pending,7200 block of Preinkert Dr
+2026-00310549,2026-11-22 14:43:00,2026-11-24 11:26:00,Theft from Auto,Active/Pending,4100 block of Union Ln
 2026-00310961,2026-11-24 23:42:00,2026-11-24 23:42:00,Injured/Sick Person,CBE,8200 block of Paint Branch Dr
 2026-00311316,2026-11-24 15:30:00,2026-11-25 11:01:00,Dept Property Damage/Loss,CBE,5100 block of College Ave
 2026-00311434,2026-11-25 09:00:00,2026-11-25 14:28:00,Theft,Active/Pending,7600 block of Mowatt Ln
@@ -3733,20 +3735,33 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00311910,2026-11-26 02:06:00,2026-11-26 02:06:00,DWI/DUI,Arrest,University Blvd
 2026-00312612,2026-11-26 20:00:00,2026-11-26 21:30:00,Stolen Motor Vehicle,Active/Pending,Lot 11b
 2026-00312792,2026-11-27 01:32:00,2026-11-27 01:32:00,DWI/DUI,Arrest,Campus Dr
+2026-00314340,2026-11-28 15:44:00,2026-11-28 15:44:00,Injured/Sick Person,CBE,"Capital One Field, Football Stadium, SECU Stadium"
+2026-00314409,2026-11-28 17:50:00,2026-11-28 18:00:00,Disorderly Conduct,CBE,"Capital One Field, Football Stadium, SECU Stadium"
 2026-00314425,2026-11-28 18:47:00,2026-11-28 18:24:00,Injured/Sick Person,CBE,90 Stadium Dr
 2026-00314705,2026-11-28 23:54:00,2026-11-28 23:54:00,Assist Other Agency,CBE,University Blvd
 2026-00314768,2026-11-29 02:12:00,2026-11-29 02:12:00,Injured/Sick Person,CBE,Knox Rd
 2026-00315825,2026-11-30 05:20:00,2026-11-30 05:24:00,Injured/Sick Person,CBE,4200 block of Stadium Dr
 2026-00315857,2026-11-30 04:00:00,2026-11-30 07:02:00,Damage to State Property,CBE,7600 block of Mowatt Ln
+2026-00315946,2026-11-30 02:00:00,2026-11-30 09:22:00,Assist Other Agency,CBE,4300 block of Hartwick Rd
 2026-00315995,2026-11-30 10:45:00,2026-11-30 10:46:00,Warrant/Summons Service,Arrest,Campus Dr
 2026-00316089,2026-11-27 12:00:00,2026-11-30 12:01:00,Theft,Active/Pending,8000 block of La Plata Dr
 2026-00316097,2026-11-21 09:00:00,2026-11-30 12:27:00,Theft,Active/Pending,Barry P. Gossett Basketball Performance Center at 8454 Paint Branch Dr
 2026-00316308,2026-11-30 13:00:00,2026-11-30 15:57:00,Harassment/Stalking,Active/Pending,3900 block of Campus Dr
 2026-00316316,2026-11-30 16:45:00,2026-11-30 16:52:00,Accident,CBE,Baltimore Ave
 2026-00316606,2026-11-30 23:36:00,2026-11-30 23:36:00,Dept Property Damage/Loss,CBE,7500 block of Baltimore Ave
+2026-00316709,2026-10-24 00:00:00,2026-12-01 01:12:00,Fraud,Active/Pending,7500 block of Calvert Service Ln
+2026-00317123,2026-12-01 13:42:00,2026-12-01 13:42:00,Injured/Sick Person,CBE,3900 block of Campus Dr
 2026-00317225,2026-09-23 12:00:00,2026-12-01 16:17:00,Threat Assessment,Active/Pending,7900 block of Regents Dr
 2026-00317259,2026-12-01 17:25:00,2026-12-01 17:25:00,Assist Other Agency,CBE,8200 block of Baltimore Ave
 2026-00317312,2026-12-01 18:29:00,2026-12-01 18:29:00,Injured/Sick Person,CBE,3800 block of Stadium Dr
+2026-00317789,2026-12-02 09:43:00,2026-12-02 09:43:00,Assist Other Agency,CBE,4700 block of Berwyn House Rd
+2026-00317984,2026-12-02 16:00:00,2026-12-02 16:26:00,Emergency Petition,CBE,4300 block of Knox Rd
+2026-00317972,2026-12-02 16:28:00,2026-12-02 16:28:00,Injured/Sick Person,CBE,4200 block of Valley Dr
+2026-00318007,2026-12-02 17:09:00,2026-12-02 17:09:00,Suspicious Person/Auto,CBE,8200 block of Paint Branch Dr
+2026-00318122,2026-11-30 02:39:00,2026-12-02 20:40:00,Theft,Active/Pending,4200 block of Valley Dr
+2026-00318457,2026-12-03 05:40:00,2026-12-03 05:40:00,Injured/Sick Person,CBE,3900 block of Denton Service Ln
+2026-00318731,2026-12-03 15:01:00,2026-12-03 15:01:00,Emergency Petition,CBE,3900 block of Campus Dr
+2026-00319239,2026-12-04 01:29:00,2026-12-04 01:29:00,DWI/DUI,Arrest,University Blvd
 2024-00000014,2024-01-01 00:18:00,2024-01-01 00:18:00,Recovered Stolen Property,Arrest,8700 block of Baltimore Ave
 2024-00000081,2024-01-01 02:43:00,2024-01-01 02:43:00,Injured/Sick Person,CBE,Knox Rd
 2024-00000092,2024-01-01 02:45:00,2024-01-01 02:56:00,Injured/Sick Person,CBE,Knox Rd
