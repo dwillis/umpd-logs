@@ -3,6 +3,9 @@ The University of Maryland Police Department has a website where activity and ar
 
 This web app seeks to fix all these problems. Police data is scraped every morning and pulled into a simple Flask app with a paginated, searchable datatable, which is frozen daily for quick load times. New data is tweeted out, as well, for reporter alerts. 
 
+## Front page (2026 redesign).
+The homepage (`templates/index.html`, `static/home.js`, `static/site.css`) is built from `frontpage.py`, which recomputes every headline number at freeze time: the latest week, this-year-so-far stats, the "What the log shows" findings (each with a guard that hides the card when its pattern stops holding), risers and fallers, 90-day hot spots, the 24-hour clock, and the weekly long view. The searchable log loads `build/data/log.json`, a compact dictionary-encoded file of every incident with its linked arrests, frozen from the `/data/log.json` route, so the page itself stays small. Search also matches arrest charges, and every search state is a shareable URL (`#log?q=...`). The Trends, Compare, Learn and Exercises pages share the masthead in `templates/_masthead.html`.
+
 ## Repository. 
 The templates folder holds my index.html file, and my stylesheet and javascript all live in the static folder When frozen, the entirety is knit together into the build folder. All data is updated in the data folder, which holds separate csvs for arrests, activity, and new and updated data separately. Python scripts for running the app locally and for freezing the app locally also live in the repository, as does my twitter bot script and the scraping scripts.
 

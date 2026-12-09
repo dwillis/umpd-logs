@@ -1,487 +1,277 @@
-
 <!doctype html>
 <html lang="en">
-    <head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<link rel="stylesheet" href="../static/style.css" />
-		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.3/dist/leaflet.css" />
-        <script src="https://unpkg.com/leaflet@1.0.3/dist/leaflet.js"></script>
-		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.css">
-		<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>
-		<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.js"></script>
-		<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/plug-ins/1.11.5/dataRender/datetime.js"></script>
-		<script type="text/javascript" charset="utf8" src="../static/moment.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-		<script>const ANALYTICS = {{ analytics|tojson }};</script>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>UMPD Log — What the University of Maryland Police Department does, decoded</title>
+	<meta name="description" content="Every incident and arrest in the University of Maryland Police Department's public logs since {{ fp.first_year }}, searchable and explained. Updated daily.">
+	{% include "_fonts.html" %}
+	<link rel="stylesheet" href="static/site.css">
+	<script>window.FP = {{ fp|tojson }};</script>
+</head>
+<body class="home">
+{% set root = "" %}{% set active = "log" %}{% include "_masthead.html" %}
 
-		<!--script type="text/javascript" charset="utf8" src="../static/script.js"></script-->
-		
-		
-		
-		<!--template syntax is called Jinja; look up filters-->
-	</head>
-    <body>
-		<div id="top-header">
-			<div id="header">UMD Police Activity Log with Arrests</div>
+<main>
+	{# ── hero ─────────────────────────────────────────────────────────── #}
+	<section class="hero wrap">
+		<div class="hero-copy">
+			<p class="eyebrow">University of Maryland Police Department · Data through {{ fp.coverage_end_label }}</p>
+			<h1 class="hero-title">
+				<span class="num">{{ "{:,}".format(fp.total) }}</span> incidents.
+				<span class="num">{{ "{:,}".format(fp.total_arrests) }}</span> arrests.
+				<em>Here is what they say about College Park.</em>
+			</h1>
+			<p class="hero-dek">UMPD posts its activity and arrest logs as dozens of separate, unsearchable monthly pages.
+				We scrape them every morning, link each arrest to its incident, and look for the patterns worth knowing.</p>
+			<form class="hero-search" role="search" onsubmit="return heroSearch(event)">
+				<label for="hero-q" class="sr-only">Search the log</label>
+				<input id="hero-q" type="search" placeholder="Search every incident — try “Knox Rd”, “marijuana”, “Fraud”" autocomplete="off">
+				<button type="submit">Search</button>
+			</form>
+			{% set y = fp.ytd %}
+			<dl class="ytd">
+				<div><dt>Incidents in {{ fp.current_year }}</dt><dd class="num">{{ "{:,}".format(y.n) }}{% if y.pct is not none %} <small class="{{ 'up' if y.pct > 0 else 'down' }}">{{ '+' if y.pct > 0 }}{{ y.pct }}%</small>{% endif %}</dd><dd class="ytd-note">vs. same stretch of {{ fp.current_year - 1 }}</dd></div>
+				<div><dt>Ended in arrest</dt><dd class="num">{{ "{:,}".format(y.arrests) }}</dd><dd class="ytd-note">{{ (y.arrests / y.n * 100)|round|int }}% of incidents</dd></div>
+				<div><dt>Still open</dt><dd class="num">{{ "{:,}".format(y.open) }}</dd><dd class="ytd-note">{{ fp.current_year }} cases pending</dd></div>
+				<div><dt>Most common</dt><dd class="ytd-type">{{ y.top_type }}</dd><dd class="ytd-note">this year</dd></div>
+			</dl>
+			<p class="hero-try">Jump to:
+				<a href="#log" data-search='{"range":"7"}'>The past week</a> ·
+				<a href="#log" data-search='{"disp":"arrest","range":"30"}'>Arrests this month</a> ·
+				<a href="#log" data-search='{"disp":"open","range":"365"}'>Still-open cases</a> ·
+				<a href="#log" data-search='{"cat":"violent","range":"365"}'>Violent incidents this year</a>
+			</p>
 		</div>
-		<nav id="site-nav">
-			<div id="nav-inner">
-				<a href="./" class="nav-link nav-active">Activity Log</a>
-				<a href="trends/" class="nav-link">Trends &amp; Patterns</a>
-				<a href="compare/" class="nav-link">Compare</a>
-				<a href="learn/" class="nav-link">Learn</a>
-				<a href="exercises/" class="nav-link">Exercises</a>
-			</div>
-		</nav>
-		<div id="container">
-			<div class="byline">
-				By Rachel Logan, with updates from Derek Willis. <a href="https://github.com/dwillis/umpd-logs">See the code</a>
-			</div>
-			<div id="intro">
-				Welcome to a tracker for University of Maryland Police Department activity and arrest logs. 
-				Data is scraped every morning from the UMPD website using Beautiful Soup in Python and arranged in this Flask app.
-				On the UMPD site, data is displayed in flat, separate tables, so this site aims to add search and sort functions, 
-				as well as the ability to connect arrests with the associated activity log entry. 
-				Try searching for arrest or active dispositions. CBE stands for Cleared By Exception, meaning the case 
-				is no longer active but is not resolved.
-			</div>
-			<div id="stats" class="stat-row" role="region" aria-label="Summary statistics">
-				<div class="stat-card">
-					<div class="stat-value">{{ total_incidents }}</div>
-					<div class="stat-label">Total incidents</div>
-				</div>
-				<div class="stat-card">
-					<div class="stat-value">{{ most_common_type }}</div>
-					<div class="stat-label">Most common (all time)</div>
-				</div>
-				<div class="stat-card">
-					<div class="stat-value">{{ most_common_30 }}</div>
-					<div class="stat-label">Most common (30 days)</div>
-				</div>
-			</div>
 
-			{% if analytics.digest %}
-			{% set d = analytics.digest %}
-			{% set cat_labels = {'violent': 'Violent', 'property': 'Property', 'drugs': 'Drug/Alcohol', 'traffic': 'Traffic', 'medical': 'Medical/Emergency', 'harassment': 'Harassment/Sexual', 'other': 'Other'} %}
-			<div id="weekly-digest" role="region" aria-label="Last week in brief">
-				<h3 class="section-heading">Last Week in Brief</h3>
-				<p class="digest-text">
-					In the week of {{ d.week_label }}, UMPD logged
-					<strong>{{ d.total }} incident{{ 's' if d.total != 1 }}</strong>{% if d.pct_change is not none %}
-					&mdash; {{ d.direction }}
-					<strong>{{ d.pct_change|abs }}%</strong> from the {{ d.last_year_total }} logged
-					in the same week last year{% endif %}.
-					{% if d.top_category %}{{ cat_labels[d.top_category] }} led with {{ d.top_category_count }}.{% endif %}
-				</p>
-				<p class="digest-caveat">Data through {{ d.coverage_end }}; the most recent days may not be posted yet.</p>
+		{% set w = fp.week %}
+		<aside class="latest" aria-labelledby="latest-h">
+			<div class="latest-head">
+				<h2 id="latest-h">The latest</h2>
+				<span class="latest-range">{{ w.label }}</span>
 			</div>
-			{% endif %}
-
-			<!-- Story Leads -->
-			<div id="story-leads" style="display:none;">
-				<h3 class="section-heading">Story Leads</h3>
-				<div id="leads-container"></div>
+			<div class="latest-stat">
+				<div><span class="big">{{ w.total }}</span><span class="lbl">incidents in the past 7 days of data</span></div>
+				{% if w.typical %}<div class="latest-vs">A typical year logged <strong>{{ w.typical }}</strong> in the same week.</div>{% endif %}
 			</div>
+			<div id="week-bars" class="week-bars" aria-hidden="true"></div>
+			<ol class="latest-list">
+				{% for n in fp.newest %}
+				<li>
+					<a href="#log" data-search='{"q":"{{ n.case }}"}'>
+						<span class="dot cat-{{ n.cat }}" aria-hidden="true"></span>
+						<span class="ll-type">{{ n.type }}</span>
+						<span class="ll-meta">{{ n.place }} · <time data-dt="{{ n.when }}">{{ n.when }}</time></span>
+					</a>
+				</li>
+				{% endfor %}
+			</ol>
+			<p class="fine">Recent days fill in as UMPD posts reports, so the newest counts usually rise.</p>
+		</aside>
+	</section>
 
-			<!-- Crime Category Legend -->
-			<div class="crime-legend">
-				<strong style="margin-right: 8px;">Crime Categories:</strong>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #ffebee; border-color: #c62828;"></div>
-					<span>Violent</span>
-				</div>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #fff3e0; border-color: #e65100;"></div>
-					<span>Property</span>
-				</div>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #f3e5f5; border-color: #6a1b9a;"></div>
-					<span>Drug/Alcohol</span>
-				</div>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #e3f2fd; border-color: #1565c0;"></div>
-					<span>Traffic</span>
-				</div>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #e0f7fa; border-color: #00838f;"></div>
-					<span>Medical/Emergency</span>
-				</div>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #fce4ec; border-color: #c2185b;"></div>
-					<span>Harassment/Sexual</span>
-				</div>
-				<div class="legend-item">
-					<div class="legend-color" style="background-color: #f5f5f5; border-color: #757575;"></div>
-					<span>Other</span>
-				</div>
-			</div>
-
-			<!-- Days-Since Tracker -->
-			<div id="days-since-section">
-				<h3 style="font-size: 18px; margin-bottom: 12px; color: #333;">Most Recent Incidents</h3>
-				<div id="days-since-container"></div>
-			</div>
-
-			<!-- Export Button -->
-			<div style="margin-bottom: 12px; text-align: right;">
-				<button onclick="exportTableToCSV()" class="export-btn">
-					<span>↓</span> Export Filtered Results to CSV
-				</button>
-			</div>
-
-			<div id="table-stuff">
-				<div id= "mainbar">
-					<table id="crime-table" data-order='[[ 2, "desc" ]]' border=1 cellpadding=7>
-						<thead>
-							<tr>
-								<th>Case number</th>
-								<th>Occurred</th>
-								<th>Reported</th>
-								<th>Type</th>
-								<th>Disposition</th>
-								<th>Location</th>
-							</tr>
-						</thead>
-						<tbody>
-							{% for obj in activity_list %}
-							<tr>
-								<td>{{ obj['UMPD Case Number'] }}</td>
-								<td>{{ obj['CASE_DATE'] }}</td>
-								<td>{{ obj['REPORT_DATE'] }}</td>
-								<td>{{ obj['Crime Type'] }}</td>
-								<td>
-									{% if obj['Disposition'] == 'Arrest' %}
-										<a href="#" class="more-link" onclick="clickForMore(this,'{{ obj['UMPD Case Number'] }}');return false;">{{ obj['Disposition'] }}</a>
-									{% else %}
-										{{ obj['Disposition'] }}
-									{% endif %}
-								</td>
-								<td>{{ obj['LOCATION'] }}</td>
-							</tr>
-							{% endfor %}
-						</tbody>
-					</table>
-				</div>
-				<div id="sidebar">
-					<div id="more-stuff">Click 'More' to see a connected arrest.</div>
-				</div>
-			</div> 
+	{# ── findings ─────────────────────────────────────────────────────── #}
+	<section class="findings wrap" aria-labelledby="findings-h">
+		<div class="section-head">
+			<p class="eyebrow">Recomputed every morning</p>
+			<h2 id="findings-h">What the log shows</h2>
 		</div>
-		<footer>
-			<div id="footer-text">Copyright 2022-2026</div>
-		</footer>
-		<script>
-			// Crime category mapping
-			const CRIME_CATEGORIES = {
-				violent: {
-					keywords: ['Assault', 'Robbery', 'Rape', 'Sexual Assault', 'Weapon', 'Armed',
-					           'Carjacking', 'Homicide', 'Cutting', 'Stabbing', 'Reckless'],
-					color: '#ffebee',
-					borderColor: '#c62828',
-					textColor: '#b71c1c',
-					label: 'Violent Crime'
-				},
-				property: {
-					keywords: ['Theft', 'Burglary', 'Vandalism', 'Trespass', 'Breaking', 'Stolen',
-					           'Damage', 'Arson', 'Fraud', 'Embezzlement'],
-					color: '#fff3e0',
-					borderColor: '#e65100',
-					textColor: '#bf360c',
-					label: 'Property Crime'
-				},
-				drugs: {
-					keywords: ['CDS', 'Drug', 'Alcohol', 'Marijuana', 'Intoxicated', 'DUI', 'DWI'],
-					color: '#f3e5f5',
-					borderColor: '#6a1b9a',
-					textColor: '#4a148c',
-					label: 'Drug/Alcohol'
-				},
-				traffic: {
-					keywords: ['Traffic', 'Parking', 'Vehicle', 'Hit and Run', 'Accident', 'Hazardous', 'Pedestrian'],
-					color: '#e3f2fd',
-					borderColor: '#1565c0',
-					textColor: '#0d47a1',
-					label: 'Traffic'
-				},
-				medical: {
-					keywords: ['Injured', 'Sick', 'Emergency', 'Welfare', 'Death', 'Overdose', 'Suicide', 'Fire', 'Bomb', 'Missing'],
-					color: '#e0f7fa',
-					borderColor: '#00838f',
-					textColor: '#006064',
-					label: 'Medical/Emergency'
-				},
-				harassment: {
-					keywords: ['Harass', 'Stalk', 'Indecent', 'Peeping', 'Sex Offense', 'Telephone',
-					           'Email', 'Domestic', 'Title IX', 'Pornography', 'Obscene', 'Extortion', 'Hate'],
-					color: '#fce4ec',
-					borderColor: '#c2185b',
-					textColor: '#880e4f',
-					label: 'Harassment/Sexual'
-				},
-				other: {
-					keywords: [],
-					color: '#f5f5f5',
-					borderColor: '#757575',
-					textColor: '#424242',
-					label: 'Other'
-				}
-			};
+		<div class="finding-grid">
+			{% for f in fp.findings %}
+			<article class="finding {{ 'finding-lead' if loop.first }}{{ ' finding-wide' if loop.last and not loop.first and loop.length is even }}" id="f-{{ f.id }}">
+				<p class="kicker">{{ f.kicker }}</p>
+				<h3>{{ f.headline }}</h3>
+				<div class="finding-fig">
+					<div class="fig-num"><span>{{ f.value }}</span><small>{{ f.unit }}</small></div>
+					<div class="fig-chart" data-chart="{{ loop.index0 }}" role="img" aria-label="Chart for: {{ f.headline }}"></div>
+				</div>
+				<p class="finding-body">{{ f.body }}</p>
+				<a class="see-all" href="#log" data-search='{{ f.search|tojson }}'>See these in the log →</a>
+			</article>
+			{% endfor %}
+		</div>
+	</section>
 
-			function categorizeCrime(crimeType) {
-				const upperType = crimeType.toUpperCase();
-				for (const [category, config] of Object.entries(CRIME_CATEGORIES)) {
-					if (category === 'other') continue;
-					for (const keyword of config.keywords) {
-						if (upperType.includes(keyword.toUpperCase())) {
-							return {category, ...config};
-						}
-					}
-				}
-				return {category: 'other', ...CRIME_CATEGORIES.other};
-			}
+	{# ── clock ────────────────────────────────────────────────────────── #}
+	<section class="clock-sec band" aria-labelledby="clock-h">
+		<div class="wrap clock-wrap">
+			<div class="clock-copy">
+				<p class="eyebrow">Every incident since {{ fp.first_year }}, by hour</p>
+				<h2 id="clock-h">The 24-hour campus</h2>
+				<p>College Park's police log never sleeps, but it has a rhythm. Theft follows the class schedule.
+					Medical calls rise with the day. And drunk driving lives almost entirely in the dark:
+					<strong>{{ fp.clock.dui_night_share }}%</strong> of DUIs happen between 10&nbsp;p.m. and 4&nbsp;a.m.</p>
+				<div class="seg" role="tablist" aria-label="Incident type shown on clock" id="clock-tabs">
+					<button role="tab" data-k="all" aria-selected="true">Everything</button>
+					<button role="tab" data-k="dui">DUI</button>
+					<button role="tab" data-k="theft">Theft</button>
+					<button role="tab" data-k="medical">Medical</button>
+					<button role="tab" data-k="vandalism">Vandalism</button>
+				</div>
+				<p class="clock-readout" id="clock-readout" aria-live="polite"></p>
+				<p class="fine">Excludes incidents logged exactly on the hour (12:00, 5:00…), which are usually estimates.</p>
+			</div>
+			<div class="clock-fig">
+				<div id="clock" class="clock"></div>
+			</div>
+			<div class="grid-fig">
+				<h3 class="mini-h">Day × hour</h3>
+				<div id="grid"></div>
+			</div>
+		</div>
+	</section>
 
-			function applyColorCoding() {
-				$('#crime-table tbody tr').each(function() {
-					const crimeType = $(this).find('td:eq(3)').text().trim();
-					const categoryData = categorizeCrime(crimeType);
+	{# ── movers + hotspots ───────────────────────────────────────────── #}
+	<section class="wrap two-up">
+		<div aria-labelledby="movers-h">
+			<div class="section-head">
+				<p class="eyebrow">{{ fp.current_year }} so far vs. the same stretch of the prior three years</p>
+				<h2 id="movers-h">Rising and falling</h2>
+			</div>
+			<table class="movers">
+				<thead><tr><th scope="col">Type</th><th scope="col" class="r">{{ fp.current_year }}</th><th scope="col" class="r">3-yr avg</th><th scope="col" class="r">Change</th><th scope="col"><span class="sr-only">Trend since {{ fp.first_year }}</span><span aria-hidden="true">{{ fp.first_year }}–{{ fp.current_year % 100 }}</span></th></tr></thead>
+				<tbody>
+					{% for m in fp.movers %}
+					<tr data-search='{"type":{{ m.type|tojson }}}' tabindex="0">
+						<th scope="row">{{ m.type }}</th>
+						<td class="r num">{{ m.now }}</td>
+						<td class="r num muted">{{ m.base|round|int }}</td>
+						<td class="r num"><span class="chg {{ 'up' if m.pct > 0 else 'down' }}">{{ '▲' if m.pct > 0 else '▼' }} {{ m.pct|abs }}%</span></td>
+						<td class="spark" data-spark="{{ m.spark|tojson }}"></td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		<div aria-labelledby="spots-h">
+			<div class="section-head">
+				<p class="eyebrow">Past 90 days · change vs. the 90 days before</p>
+				<h2 id="spots-h">Where, lately</h2>
+			</div>
+			<ol class="spots">
+				{% set maxn = fp.hotspots[0].n if fp.hotspots else 1 %}
+				{% for h in fp.hotspots %}
+				<li>
+					<a href="#log" data-search='{"loc":{{ h.place|tojson }},"range":"90"}'>
+						<div class="spot-top">
+							<span class="spot-name">{{ h.place }}</span>
+							<span class="spot-n num">{{ h.n }}{% if h.prev is not none %}<small class="{{ 'up' if h.n > h.prev else 'down' if h.n < h.prev }}"> {{ '+' if h.n >= h.prev }}{{ h.n - h.prev }}</small>{% endif %}</span>
+						</div>
+						<span class="spot-bar"><span style="width: {{ (h.n / maxn * 100)|round(1) }}%"></span></span>
+						<span class="spot-types">{% for t in h.types %}{{ t.type }} {{ t.n }}{{ ' · ' if not loop.last }}{% endfor %}</span>
+					</a>
+				</li>
+				{% endfor %}
+			</ol>
+		</div>
+	</section>
 
-					// Remove all crime category classes
-					$(this).removeClass('crime-violent crime-property crime-drugs crime-traffic crime-other');
+	{# ── long view ───────────────────────────────────────────────────── #}
+	<section class="wrap longview" aria-labelledby="long-h">
+		<div class="section-head">
+			<p class="eyebrow">Incidents per week, {{ fp.first_year }}–{{ fp.current_year }}</p>
+			<h2 id="long-h">{{ fp.years|length }} years, one heartbeat</h2>
+			<p class="section-dek">The academic calendar is the loudest signal in the data: every fall the count jumps, every winter break it collapses.
+				The pandemic flattened it in 2020. {{ fp.longview.recovery }}</p>
+		</div>
+		<div id="longview" class="longview-chart"></div>
+	</section>
 
-					// Add appropriate class based on category
-					$(this).addClass('crime-' + categoryData.category);
-				});
-			}
+	{# ── search ──────────────────────────────────────────────────────── #}
+	<section id="log" class="log band" aria-labelledby="log-h">
+		<div class="wrap">
+			<div class="section-head log-head">
+				<div>
+					<p class="eyebrow">{{ "{:,}".format(fp.total) }} incidents · arrests linked by case number</p>
+					<h2 id="log-h">Search the log</h2>
+				</div>
+				<div class="log-actions">
+					<button type="button" class="btn-ghost" id="copy-link">Copy link to this search</button>
+					<button type="button" class="btn-ghost" id="export">Download CSV</button>
+				</div>
+			</div>
 
-			// Safe text extraction: DataTables row data are HTML strings, and
-			// $(str) treats strings like 'DWI/DUI' as (broken) CSS selectors.
-			function cellText(html) {
-				return $('<div>').html(html).text().trim();
-			}
+			<div class="filters" id="filters">
+				<div class="f-row">
+					<label class="f-search">
+						<span class="sr-only">Search text</span>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+						<input id="q" type="search" placeholder="Type, place, case number, or arrest charge…" autocomplete="off">
+					</label>
+					<label class="f-sel"><span>When</span>
+						<select id="range">
+							<option value="7">Past 7 days</option>
+							<option value="30">Past 30 days</option>
+							<option value="90">Past 90 days</option>
+							<option value="365">Past year</option>
+							<option value="ytd">This year</option>
+							<option value="all" selected>All time</option>
+							<option value="custom">Custom…</option>
+						</select>
+					</label>
+					<span class="f-custom" id="custom-range" hidden>
+						<input type="date" id="from" aria-label="From date"> – <input type="date" id="to" aria-label="To date">
+					</span>
+					<label class="f-sel"><span>Outcome</span>
+						<select id="disp">
+							<option value="">Any</option>
+							<option value="arrest">Arrest</option>
+							<option value="open">Still open</option>
+							<option value="cbe">Cleared by exception</option>
+							<option value="unfounded">Unfounded</option>
+							<option value="suspended">Suspended</option>
+						</select>
+					</label>
+					<label class="f-sel"><span>Hour</span>
+						<select id="hour">
+							<option value="">Any time</option>
+							<option value="night">10 p.m.–4 a.m.</option>
+							<option value="day">8 a.m.–6 p.m.</option>
+						</select>
+					</label>
+				</div>
+				<div class="f-row chips" id="cat-chips" role="group" aria-label="Category"></div>
+				<div class="f-row f-active" id="active-filters" hidden></div>
+			</div>
 
-			function calculateDaysSince() {
-				const crimeTypes = {};
-				const today = moment();
+			<div class="results-summary">
+				<p id="summary" aria-live="polite">Loading {{ "{:,}".format(fp.total) }} incidents…</p>
+				<div id="hist" class="hist" aria-hidden="true"></div>
+			</div>
 
-				const table = $('#crime-table').DataTable();
-				const data = table.rows().data();
+			<div class="results" id="results">
+				<div class="r-head" aria-hidden="true">
+					<span>When</span><span>What</span><span>Where</span><span>Outcome</span>
+				</div>
+				<ol id="rows" class="rows"></ol>
+				<div class="more-wrap"><button type="button" id="more" class="btn" hidden>Show more</button></div>
+			</div>
 
-				for (let i = 0; i < data.length; i++) {
-					const row = data[i];
-					const crimeType = cellText(row[3]);
-					const dateOccurred = moment(cellText(row[1]), 'YYYY-MM-DD HH:mm:ss');
+			<details class="glossary">
+				<summary>What the outcomes mean</summary>
+				<dl>
+					<dt>CBE — Cleared by exception</dt><dd>The case is closed without an arrest, for a reason outside police control (the victim declines to prosecute, the suspect is dead or already in custody elsewhere). Not the same as solved.</dd>
+					<dt>Active/Pending, Investigation Pending</dt><dd>Still open. Shown here as “Still open.”</dd>
+					<dt>Suspended</dt><dd>Inactive until new leads appear.</dd>
+					<dt>Unfounded</dt><dd>Police determined the reported incident did not happen or was not a crime.</dd>
+					<dt>Arrest</dt><dd>Someone was arrested. Click the row to see the linked arrest record — charge, time, and the demographics UMPD publishes.</dd>
+				</dl>
+			</details>
+		</div>
+	</section>
 
-					if (!crimeTypes[crimeType] || dateOccurred.isAfter(crimeTypes[crimeType])) {
-						crimeTypes[crimeType] = dateOccurred;
-					}
-				}
+	<section class="wrap method" aria-labelledby="method-h">
+		<h2 id="method-h" class="mini-h">How this works</h2>
+		<div class="method-cols">
+			<p>The scraper reads UMPD's monthly activity and arrest logs each morning and keeps the latest version of every case, so updated dispositions replace old ones. Arrests are joined to incidents by UMPD case number.</p>
+			<p>Dates are when an incident <em>occurred</em>, not when it was reported. Categories (Violent, Property…) are our grouping of UMPD's incident types; search uses UMPD's own wording. Records before {{ fp.first_year }} are excluded as stray artifacts.</p>
+			<p>Every sentence in “What the log shows” is generated from the data at build time, and a finding disappears automatically when the pattern stops holding. Want to check the math? Try the <a href="learn/">Learn</a> lessons and weekly <a href="exercises/">exercises</a>.</p>
+		</div>
+	</section>
+</main>
 
-				const daysSince = {};
-				for (const [type, date] of Object.entries(crimeTypes)) {
-					daysSince[type] = today.diff(date, 'days');
-				}
-
-				return daysSince;
-			}
-
-			function getTopCrimeTypesByFrequency(limit = 5) {
-				const typeCount = {};
-				const table = $('#crime-table').DataTable();
-				const data = table.rows().data();
-
-				for (let i = 0; i < data.length; i++) {
-					const crimeType = cellText(data[i][3]);
-					typeCount[crimeType] = (typeCount[crimeType] || 0) + 1;
-				}
-
-				return Object.entries(typeCount)
-					.sort((a, b) => b[1] - a[1])
-					.slice(0, limit)
-					.map(([type]) => type);
-			}
-
-			function renderDaysSinceCards() {
-				const daysSince = calculateDaysSince();
-				const topTypes = getTopCrimeTypesByFrequency(5);
-
-				let html = '';
-				for (const type of topTypes) {
-					const days = daysSince[type] || 0;
-					const colorClass = days === 0 ? 'alert-red' : days <= 2 ? 'alert-red' : days <= 6 ? 'alert-yellow' : 'alert-green';
-					const label = days === 0 ? 'TODAY' : days === 1 ? '1 day ago' : days + ' days ago';
-
-					html += '<div class="days-since-card ' + colorClass + '">' +
-						'<div class="days-value">' + label + '</div>' +
-						'<div class="days-label">' + type + '</div>' +
-						'</div>';
-				}
-
-				$('#days-since-container').html(html);
-			}
-
-			function renderStoryLeads() {
-				const a = ANALYTICS;
-				if (!a) return;
-				const monthName = a.current_month_name;
-				const leads = [];
-
-				// Unusually busy/quiet week (season-aware z-score)
-				if (a.anomalies && a.anomalies.latest && a.anomalies.latest.anomalous) {
-					const w = a.anomalies.latest;
-					const season = a.anomalies.season_stats[w.season];
-					leads.push({
-						typeClass: 'lead-spike',
-						headline: `Unusually busy week: ${w.count} incidents`,
-						detail: `The week of ${w.start} had ${w.count} incidents, ${w.z} standard deviations above the typical ${w.season} week (average: ${season ? season.mean : '?'}).`,
-					});
-				}
-
-				// YoY leads
-				for (const lead of (a.yoy_leads || [])) {
-					const dir = lead.direction === 'up' ? '\u2191' : '\u2193';
-					const typeClass = lead.direction === 'up' ? 'lead-spike' : 'lead-drop';
-					const pct = Math.abs(lead.pct_change);
-					leads.push({
-						typeClass,
-						headline: `${dir} ${lead.crime_type} ${lead.direction === 'up' ? 'up' : 'down'} ${pct}% this ${monthName}`,
-						detail: `${lead.this_year} incidents so far in ${monthName} ${a.current_year}, vs. ${lead.last_year} in ${monthName} ${a.last_year}.`,
-					});
-				}
-
-				// Pending backlog
-				if (a.pending_count > 0) {
-					const oldest = a.oldest_pending;
-					let detail = `${a.pending_count} case${a.pending_count > 1 ? 's' : ''} marked Investigation Pending for over 90 days.`;
-					if (oldest) detail += ` Oldest: ${oldest.crime_type} reported ${oldest.report_date} (${oldest.days_old} days ago).`;
-					leads.push({ typeClass: 'lead-info', headline: `${a.pending_count} case${a.pending_count > 1 ? 's' : ''} pending 90+ days`, detail });
-				}
-
-				// Lowest arrest rate
-				if (a.lowest_arrest_rate) {
-					const lr = a.lowest_arrest_rate;
-					leads.push({
-						typeClass: 'lead-info',
-						headline: `Only ${lr.rate}% of ${lr.crime_type} reports result in arrest`,
-						detail: `Based on ${lr.total} total ${lr.crime_type} incidents in the dataset.`,
-					});
-				}
-
-				// Hot spot
-				if (a.top_cluster) {
-					const c = a.top_cluster;
-					leads.push({
-						typeClass: 'lead-hotspot',
-						headline: `${c.count} incidents at \u201c${c.location}\u201d in the past 60 days`,
-						detail: `Types: ${c.types.join(', ')}.`,
-					});
-				}
-
-				if (leads.length === 0) return;
-
-				let html = '';
-				for (const lead of leads) {
-					html += `<div class="lead-card ${lead.typeClass}"><div class="lead-headline">${lead.headline}</div><div class="lead-detail">${lead.detail}</div></div>`;
-				}
-				html += '<div class="lead-more"><a href="trends/">Full trends analysis \u2192</a></div>';
-				document.getElementById('leads-container').innerHTML = html;
-				document.getElementById('story-leads').style.display = 'block';
-			}
-
-			function exportTableToCSV() {
-				const table = $('#crime-table').DataTable();
-				const data = table.rows({ search: 'applied' }).data();
-
-				const csvData = [];
-				for (let i = 0; i < data.length; i++) {
-					const row = data[i];
-					csvData.push({
-						'Case Number': cellText(row[0]),
-						'Date Occurred': cellText(row[1]),
-						'Date Reported': cellText(row[2]),
-						'Crime Type': cellText(row[3]),
-						'Disposition': cellText(row[4]),
-						'Location': cellText(row[5])
-					});
-				}
-
-				const csv = Papa.unparse(csvData);
-
-				const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-				const link = document.createElement('a');
-				const url = URL.createObjectURL(blob);
-
-				const timestamp = moment().format('YYYY-MM-DD');
-				link.setAttribute('href', url);
-				link.setAttribute('download', 'umpd-data-' + timestamp + '.csv');
-				link.style.visibility = 'hidden';
-
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-			}
-
-			$(document).ready( function () {
-				const table = $('#crime-table').DataTable({
-					"order": [[2,"desc"]],
-					columnDefs: [ {
-					    targets: [1,2],
-					    render: $.fn.dataTable.render.moment( 'YYYY-MM-DD HH:mm:ss','MMM D, YYYY, h:mma' )
-					} ],
-					"drawCallback": function() {
-						applyColorCoding();
-					}
-				});
-
-				// Initialize Phase 1 features
-				setTimeout(function() {
-					applyColorCoding();
-					renderDaysSinceCards();
-					renderStoryLeads();
-				}, 100);
-			} );
-		</script>
-		<script language="JavaScript">
-			function clickForMore(btn,case_number){
-			
-				var all_arrests = {{ arrest_list|tojson }}
-				console.log(case_number)
-				console.log(all_arrests)
-				
-				var arrest = null;
-				for (var i = 0; i < all_arrests.length; i++) {
-					var obj = all_arrests[i];
-					// Defensive: support both 'UMPD Case Number' and 'UMPD CASE NUMBER'
-					if ((obj['UMPD Case Number'] || obj['UMPD CASE NUMBER']) == case_number) {
-						arrest = obj;
-						break;
-					}
-				}
-				console.log(arrest);
-				var content = '';
-				if (arrest) {
-					content = `<h2>Arrest entry:</h2>
-						<ul>
-							<li>Arrest number: ${ arrest['Arrest Number'] || '' }</li>
-							<li>Charge date and time: ${ arrest['Arrested Date Time'] || '' }</li>
-							<li>Charge: ${ arrest['Arrested Charge'] || '' }</li>
-							<li>Age: ${ arrest['Age'] || '' }</li>
-							<li>Race: ${ arrest['Race'] || '' }</li>
-							<li>Gender: ${ arrest['Sex'] || '' }</li>
-							<li>Description: ${ arrest['DESCRIPTION'] || '' }</li>
-						</ul>`;
-				} else {
-					content = '<h2>No connected arrest found.</h2>';
-				}
-				
-				document.getElementById("more-stuff").innerHTML = content;
-				
-				for (row of document.getElementsByTagName("tr")){
-					row.style.backgroundColor = "white";
-				}
-				
-				btn.parentElement.parentElement.style.backgroundColor = "yellow";
-			}
-		</script>
-    </body>
+{% include "_footer.html" %}
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="static/home.js"></script>
+</body>
 </html>

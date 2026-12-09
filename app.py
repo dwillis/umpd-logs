@@ -6,6 +6,9 @@ from flask import Flask
 from flask import abort
 from flask import render_template
 
+import json
+
+import frontpage
 import learn_stats
 
 app = Flask(__name__)
@@ -312,59 +315,26 @@ def compute_analytics(valid_activities, arrest_list, include_daily=False):
     return analytics
 
 
+def _categorize_row(r):
+    return categorize_crime(activity_type(r))
+
+
 @app.route("/")
 def index():
-    template = 'index.html'
-    
     arrest_list = get_arrest_csv()
-    activity_list = get_activity_csv(arrest_list)
-    
-    valid_activities = [r for r in activity_list if is_valid_row(r)]
+    valid_activities = [r for r in get_activity_csv(arrest_list) if is_valid_row(r)]
+    fp = frontpage.compute(valid_activities, arrest_list, _categorize_row)
+    return render_template('index.html', fp=fp, fp_year=fp['current_year'])
 
-    # sort valid activities so newest records appear first on initial render
-    def _parse_activity_dt(r):
-        s = r.get('CASE_DATE') or r.get('REPORT_DATE') or ''
-        try:
-            return datetime.strptime(s, '%Y-%m-%d %H:%M:%S')
-        except Exception:
-            return datetime(1900, 1, 1)
 
-    valid_activities.sort(key=_parse_activity_dt, reverse=True)
-
-    # total incidents
-    total_incidents = len(valid_activities)
-
-    from collections import Counter
-    all_types = [activity_type(r) for r in valid_activities]
-    overall_counter = Counter(all_types)
-    most_common_type = overall_counter.most_common(1)[0][0] if overall_counter else 'N/A'
-
-    # most common in last 30 days (based on CASE_DATE normalized value)
-    cutoff = datetime.now() - timedelta(days=30)
-    recent_types = []
-    for r in valid_activities:
-        ds = r.get('CASE_DATE') or ''
-        if not ds:
-            continue
-        try:
-            dt = datetime.strptime(ds, '%Y-%m-%d %H:%M:%S')
-        except Exception:
-            # if parse fails, skip
-            continue
-        if dt >= cutoff:
-            recent_types.append(activity_type(r))
-    recent_counter = Counter(recent_types)
-    most_common_30 = recent_counter.most_common(1)[0][0] if recent_counter else 'N/A'
-
-    # expose aggregates to template
-    analytics = compute_analytics(valid_activities, arrest_list)
-    return render_template(template,
-                           activity_list=valid_activities,
-                           arrest_list=arrest_list,
-                           total_incidents=total_incidents,
-                           most_common_type=most_common_type,
-                           most_common_30=most_common_30,
-                           analytics=analytics)
+@app.route("/data/log.json")
+def log_json():
+    """Compact incident + arrest payload for the client-side search log."""
+    arrest_list = get_arrest_csv()
+    valid_activities = [r for r in get_activity_csv(arrest_list) if is_valid_row(r)]
+    payload = frontpage.log_payload(valid_activities, arrest_list, _categorize_row)
+    return app.response_class(json.dumps(payload, separators=(',', ':')),
+                              mimetype='application/json')
 
 # @app.route('/<case_number>/')
 # def detail(case_number):

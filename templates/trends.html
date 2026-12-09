@@ -5,22 +5,13 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Trends &amp; Patterns — UMD Police Activity</title>
 		<link rel="stylesheet" href="../static/style.css" />
+		<link rel="stylesheet" href="../static/site.css" />
+		{% include "_fonts.html" %}
 		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 		<script>window.ANALYTICS = {{ analytics|tojson }};</script>
 	</head>
 	<body>
-		<div id="top-header">
-			<div id="header">UMD Police Activity Log with Arrests</div>
-		</div>
-		<nav id="site-nav">
-			<div id="nav-inner">
-			<a href="../" class="nav-link">Activity Log</a>
-			<a href="./" class="nav-link nav-active">Trends &amp; Patterns</a>
-			<a href="../compare/" class="nav-link">Compare</a>
-			<a href="../learn/" class="nav-link">Learn</a>
-			<a href="../exercises/" class="nav-link">Exercises</a>
-			</div>
-		</nav>
+		{% set root = "../" %}{% set active = "trends" %}{% include "_masthead.html" %}
 		<div id="container">
 			<div class="byline">
 				By Rachel Logan, with updates from Derek Willis. <a href="https://github.com/dwillis/umpd-logs">See the code</a>
@@ -289,9 +280,7 @@ activity |&gt;
 				</details>
 			</section>
 		</div>
-		<footer>
-			<div id="footer-text">Copyright 2022-2026</div>
-		</footer>
+		{% include "_footer.html" %}
 		<script src="../static/trends.js"></script>
 	</body>
 </html>

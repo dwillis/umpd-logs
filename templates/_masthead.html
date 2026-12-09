@@ -1,0 +1,13 @@
+{# Shared masthead. Set `root` (relative path to site root) and `active` before including. #}
+<header class="mast">
+	<div class="mast-inner">
+		<a class="mast-brand" href="{{ root }}./"><span class="mast-mark" aria-hidden="true"></span>UMPD&nbsp;Log</a>
+		<nav class="mast-nav" aria-label="Site">
+			<a href="{{ root }}./" class="{{ 'is-active' if active == 'log' }}">The Log</a>
+			<a href="{{ root }}trends/" class="{{ 'is-active' if active in ('trends', 'compare') }}">Trends</a>
+			<a href="{{ root }}learn/" class="{{ 'is-active' if active == 'learn' }}">Learn</a>
+			<a href="{{ root }}exercises/" class="{{ 'is-active' if active == 'exercises' }}">Exercises</a>
+			<a href="https://github.com/dwillis/umpd-logs" class="mast-ext">Code&nbsp;&amp;&nbsp;data&nbsp;↗</a>
+		</nav>
+	</div>
+</header>
