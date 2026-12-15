@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Exercise 2026-12-07 — UMD Police Activity</title>
+		<link rel="stylesheet" href="../../static/style.css" />
+		<link rel="stylesheet" href="../../static/site.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		
+<header class="mast">
+	<div class="mast-inner">
+		<a class="mast-brand" href="../.././"><span class="mast-mark" aria-hidden="true"></span>UMPD&nbsp;Log</a>
+		<nav class="mast-nav" aria-label="Site">
+			<a href="../.././" class="">The Log</a>
+			<a href="../../trends/" class="">Trends</a>
+			<a href="../../learn/" class="">Learn</a>
+			<a href="../../exercises/" class="is-active">Exercises</a>
+			<a href="https://github.com/dwillis/umpd-logs" class="mast-ext">Code&nbsp;&amp;&nbsp;data&nbsp;↗</a>
+		</nav>
+	</div>
+</header>
+		<div id="container">
+			<div class="byline">
+				<a href="../">&larr; All exercises</a> · <a href="https://github.com/dwillis/umpd-logs/blob/master/exercises/2026-12-07.md">Download the Markdown source on GitHub</a>
+			</div>
+			<div class="exercise-body">
+				<h1>UMPD Data Exercise — Week of December 7, 2026 – December 13, 2026</h1>
+<p><em>Generated 2026-12-15. The data URL below is pinned to commit <code>bed6700cc</code>, a
+snapshot of the dataset as of this exercise — so your numbers should match these exactly.</em></p>
+<h2>This week's numbers</h2>
+<ul>
+<li>Incidents last week (Mon–Sun): <strong>25</strong></li>
+<li>Mean per day: <strong>3.6</strong> &nbsp;&nbsp; Median per day: <strong>4</strong></li>
+<li>Daily mean over the past 90 days: <strong>7.0</strong></li>
+<li>Same week last year (December 8, 2025 on): <strong>27</strong> incidents — down <strong>7.4%</strong></li>
+</ul>
+<h2>Questions</h2>
+<ol>
+<li>Write one sentence for a campus-news brief using the mean, and one using the median. Do they leave the reader with different impressions? Which is fairer?</li>
+<li>Rewrite the percent change above as a plain-language sentence a reader can check ("about X incidents a day, up from Y a year earlier"). Why might raw numbers serve readers better than percentages when counts are small?</li>
+<li>The Trends page compares semesters (Spring = Feb–Apr, Fall = Sep–Nov) instead of calendar quarters. What error does that choice avoid? What would a January-to-March "quarter" mix together on a university campus?</li>
+<li>In R, compute incidents per day for last week and for the same week last year, then the percent change between their means. Confirm you get the number printed above (both use <code>round(x, 1)</code>).</li>
+</ol>
+<h2>Starter code (R)</h2>
+<pre><code class="language-r">library(tidyverse)
+library(lubridate)
+
+activity &lt;- read_csv(&quot;https://raw.githubusercontent.com/dwillis/umpd-logs/bed6700cc30e02cc6265102bb40cd24cda64750f/data/all-police-activity.csv&quot;)
+
+week_start &lt;- ymd(&quot;2026-12-07&quot;)
+
+daily &lt;- activity |&gt;
+  mutate(day = as_date(`Date Occurred`)) |&gt;
+  filter(day &gt;= week_start, day &lt; week_start + days(7)) |&gt;
+  count(day, name = &quot;incidents&quot;) |&gt;
+  complete(day = seq(week_start, week_start + days(6), by = &quot;day&quot;),
+           fill = list(incidents = 0))
+
+daily |&gt;
+  summarize(total = sum(incidents),
+            mean_per_day = round(mean(incidents), 1),
+            median_per_day = median(incidents))
+</code></pre>
+<h2>Check your work</h2>
+<p>Your <code>summarize()</code> output should match "This week's numbers" above: total <strong>25</strong>,
+mean <strong>3.6</strong>, median <strong>4</strong>. All values here use <code>round(x, 1)</code>, which
+rounds halves to the nearest even digit — the same rule as R's <code>round()</code>.</p>
+<p><em>Stuck on the concepts? The site's <a href="../../learn/">Learn pages</a> walk through every
+technique used here, with this same dataset.</em></p>
+			</div>
+		</div>
+		<footer class="foot">
+	<div class="foot-inner">
+		<p><strong>UMPD Log</strong> is built by Rachel Logan, with updates from Derek Willis, from the
+		<a href="https://www.umpd.umd.edu/">University of Maryland Police Department</a>'s public activity and arrest logs,
+		scraped every morning. It is not affiliated with UMPD.</p>
+		<p><a href="https://github.com/dwillis/umpd-logs">Source code</a> · <a href="https://github.com/dwillis/umpd-logs/tree/master/data">Raw data (CSV)</a> · © 2022–2026</p>
+	</div>
+</footer>
+	</body>
+</html>
