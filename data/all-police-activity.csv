@@ -2889,8 +2889,8 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00198016,2026-07-25 00:29:00,2026-07-25 00:29:00,DWI/DUI,Arrest,University Blvd
 2026-00198197,2026-07-25 03:52:00,2026-07-25 03:52:00,DWI/DUI,Arrest,7600 block of Baltimore Ave
 2026-00198882,2026-07-26 00:19:00,2026-07-26 00:19:00,DWI/DUI,Arrest,Metzerott Rd
-2026-00198970,2026-07-26 01:45:00,2026-07-26 01:45:00,DWI/DUI,Arrest,University Blvd
 2026-00200996,2026-07-26 01:45:00,2026-07-26 01:45:00,Disorderly Conduct,Arrest,University Blvd
+2026-00198970,2026-07-26 01:45:00,2026-07-26 01:45:00,DWI/DUI,Arrest,University Blvd
 2026-00199411,2026-07-26 14:30:00,2026-07-26 14:39:00,Fire,CBE,UMGC Hotel at 348 Ehrensberger Dr
 2026-00200065,2026-07-27 02:41:00,2026-07-27 02:41:00,DWI/DUI,Arrest,University Blvd
 2026-00201010,2026-07-27 21:00:00,2026-07-27 22:13:00,Other Incident,CBE,3800 block of Stadium Dr
@@ -3393,7 +3393,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00272119,2026-10-10 22:37:00,2026-10-10 22:37:00,Injured/Sick Person,CBE,"Marathon, Marathon Deli at 7412 Baltimore Ave"
 2026-00272407,2026-10-11 02:00:00,2026-10-11 02:07:00,Disorderly Conduct,Arrest,Baltimore Ave
 2026-00272567,2026-10-11 10:52:00,2026-10-11 10:52:00,Assist Other Agency,CBE,8700 block of Baltimore Ave
-2026-00272611,2026-10-08 18:24:00,2026-10-11 14:06:00,Hate Bias Incident,Active/Pending,7500 block of Baltimore Ave
+2026-00272611,2026-10-08 18:24:00,2026-10-11 14:06:00,Hate Bias Incident,CBE,7500 block of Baltimore Ave
 2026-00273893,2026-10-09 00:36:00,2026-10-12 17:17:00,Assist Other Agency,Active/Pending,4600 block of Norwich Rd
 2026-00274589,2026-10-13 09:54:00,2026-10-13 09:54:00,Other Incident,CBE,300 block of Ehrensberger Dr
 2026-00274642,2026-10-13 10:00:00,2026-10-13 11:56:00,Harassment/Stalking,CBE,3400 block of Tulane Dr
@@ -3825,6 +3825,7 @@ UMPD Case Number,Date Occurred,Report Date,Crime Type,Disposition,LOCATION
 2026-00326446,2026-12-12 04:35:00,2026-12-12 04:35:00,DWI/DUI,Arrest,Campus Dr
 2026-00326752,2026-12-12 15:10:00,2026-12-12 15:22:00,Assist Other Agency,CBE,Baltimore Ave
 2026-00327118,2026-12-12 21:30:00,2026-12-12 23:14:00,Other Incident,CBE,4300 block of Knox Rd
+2026-00327199,2026-12-13 00:46:00,2026-12-13 00:46:00,DWI/DUI,Arrest,University Blvd
 2026-00327266,2026-12-13 02:55:00,2026-12-13 02:55:00,DWI/DUI,Arrest,University Blvd
 2026-00327735,2026-11-25 01:00:00,2026-12-13 19:37:00,Theft,Active/Pending,8000 block of La Plata Dr
 2024-00000014,2024-01-01 00:18:00,2024-01-01 00:18:00,Recovered Stolen Property,Arrest,8700 block of Baltimore Ave
