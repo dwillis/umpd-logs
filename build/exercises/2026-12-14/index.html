@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Exercise 2026-12-14 — UMD Police Activity</title>
+		<link rel="stylesheet" href="../../static/style.css" />
+		<link rel="stylesheet" href="../../static/site.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		
+<header class="mast">
+	<div class="mast-inner">
+		<a class="mast-brand" href="../.././"><span class="mast-mark" aria-hidden="true"></span>UMPD&nbsp;Log</a>
+		<nav class="mast-nav" aria-label="Site">
+			<a href="../.././" class="">The Log</a>
+			<a href="../../trends/" class="">Trends</a>
+			<a href="../../learn/" class="">Learn</a>
+			<a href="../../exercises/" class="is-active">Exercises</a>
+			<a href="https://github.com/dwillis/umpd-logs" class="mast-ext">Code&nbsp;&amp;&nbsp;data&nbsp;↗</a>
+		</nav>
+	</div>
+</header>
+		<div id="container">
+			<div class="byline">
+				<a href="../">&larr; All exercises</a> · <a href="https://github.com/dwillis/umpd-logs/blob/master/exercises/2026-12-14.md">Download the Markdown source on GitHub</a>
+			</div>
+			<div class="exercise-body">
+				<h1>UMPD Data Exercise — Week of December 14, 2026 – December 20, 2026</h1>
+<p><em>Generated 2026-12-21. The data URL below is pinned to commit <code>c4499723a</code>, a
+snapshot of the dataset as of this exercise — so your numbers should match these exactly.</em></p>
+<h2>This week's numbers</h2>
+<ul>
+<li>Incidents last week (Mon–Sun): <strong>10</strong></li>
+<li>Mean per day: <strong>1.4</strong> &nbsp;&nbsp; Median per day: <strong>1</strong></li>
+<li>Daily mean over the past 90 days: <strong>6.6</strong></li>
+<li>Same week last year (December 15, 2025 on): <strong>26</strong> incidents — down <strong>61.5%</strong></li>
+</ul>
+<h2>Questions</h2>
+<ol>
+<li>The mean and median daily counts above are different. Which days of last week pulled the mean away from the median? Run the starter code, look at the daily counts, and explain in two sentences which number you would put in a story.</li>
+<li>Using the percent change above: is this a real shift or ordinary week-to-week noise? The Learn page's spike detector uses mean ± 2 standard deviations of weekly counts as its "normal" band — compute that band in R (sd() on the weekly totals) and say whether last week falls outside it.</li>
+<li>A press release claims "campus crime fell 30% since 2020." Using what you know about 2020 (check the yearly chart on the Trends page), explain why that baseline is misleading — and what baseline you would use instead.</li>
+<li>In R, compute the mean and median incidents per day for each of the last four complete weeks (hint: <code>floor_date(day, "week", week_start = 1)</code> then <code>group_by(week)</code>). Is last week unusual among them?</li>
+</ol>
+<h2>Starter code (R)</h2>
+<pre><code class="language-r">library(tidyverse)
+library(lubridate)
+
+activity &lt;- read_csv(&quot;https://raw.githubusercontent.com/dwillis/umpd-logs/c4499723a3545722565a4a4642d7e461a4af20cd/data/all-police-activity.csv&quot;)
+
+week_start &lt;- ymd(&quot;2026-12-14&quot;)
+
+daily &lt;- activity |&gt;
+  mutate(day = as_date(`Date Occurred`)) |&gt;
+  filter(day &gt;= week_start, day &lt; week_start + days(7)) |&gt;
+  count(day, name = &quot;incidents&quot;) |&gt;
+  complete(day = seq(week_start, week_start + days(6), by = &quot;day&quot;),
+           fill = list(incidents = 0))
+
+daily |&gt;
+  summarize(total = sum(incidents),
+            mean_per_day = round(mean(incidents), 1),
+            median_per_day = median(incidents))
+</code></pre>
+<h2>Check your work</h2>
+<p>Your <code>summarize()</code> output should match "This week's numbers" above: total <strong>10</strong>,
+mean <strong>1.4</strong>, median <strong>1</strong>. All values here use <code>round(x, 1)</code>, which
+rounds halves to the nearest even digit — the same rule as R's <code>round()</code>.</p>
+<p><em>Stuck on the concepts? The site's <a href="../../learn/">Learn pages</a> walk through every
+technique used here, with this same dataset.</em></p>
+			</div>
+		</div>
+		<footer class="foot">
+	<div class="foot-inner">
+		<p><strong>UMPD Log</strong> is built by Rachel Logan, with updates from Derek Willis, from the
+		<a href="https://www.umpd.umd.edu/">University of Maryland Police Department</a>'s public activity and arrest logs,
+		scraped every morning. It is not affiliated with UMPD.</p>
+		<p><a href="https://github.com/dwillis/umpd-logs">Source code</a> · <a href="https://github.com/dwillis/umpd-logs/tree/master/data">Raw data (CSV)</a> · © 2022–2026</p>
+	</div>
+</footer>
+	</body>
+</html>
