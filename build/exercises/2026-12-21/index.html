@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Exercise 2026-12-21 — UMD Police Activity</title>
+		<link rel="stylesheet" href="../../static/style.css" />
+		<link rel="stylesheet" href="../../static/site.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		
+<header class="mast">
+	<div class="mast-inner">
+		<a class="mast-brand" href="../.././"><span class="mast-mark" aria-hidden="true"></span>UMPD&nbsp;Log</a>
+		<nav class="mast-nav" aria-label="Site">
+			<a href="../.././" class="">The Log</a>
+			<a href="../../trends/" class="">Trends</a>
+			<a href="../../learn/" class="">Learn</a>
+			<a href="../../exercises/" class="is-active">Exercises</a>
+			<a href="https://github.com/dwillis/umpd-logs" class="mast-ext">Code&nbsp;&amp;&nbsp;data&nbsp;↗</a>
+		</nav>
+	</div>
+</header>
+		<div id="container">
+			<div class="byline">
+				<a href="../">&larr; All exercises</a> · <a href="https://github.com/dwillis/umpd-logs/blob/master/exercises/2026-12-21.md">Download the Markdown source on GitHub</a>
+			</div>
+			<div class="exercise-body">
+				<h1>UMPD Data Exercise — Week of December 21, 2026 – December 27, 2026</h1>
+<p><em>Generated 2026-12-28. The data URL below is pinned to commit <code>f76afd5bb</code>, a
+snapshot of the dataset as of this exercise — so your numbers should match these exactly.</em></p>
+<h2>This week's numbers</h2>
+<ul>
+<li>Incidents last week (Mon–Sun): <strong>2</strong></li>
+<li>Mean per day: <strong>0.3</strong> &nbsp;&nbsp; Median per day: <strong>0</strong></li>
+<li>Daily mean over the past 90 days: <strong>6.2</strong></li>
+<li>Same week last year (December 22, 2025 on): <strong>3</strong> incidents — down <strong>33.3%</strong> <em>(small numbers — see the questions)</em></li>
+</ul>
+<h2>Questions</h2>
+<ol>
+<li>If one day last week had seen a big spike — say 30 incidents — how would the mean have changed? How about the median? (You can test this in R by editing one value.) What does that tell you about which average to trust on skewed data?</li>
+<li>Careful: at least one of the two weeks being compared has fewer than 5 incidents (2 vs. 3). Explain in two sentences why the -33.3% figure above should NOT appear in a story, and what you would report instead.</li>
+<li>The comparison above uses the same calendar week last year. Why is that fairer than comparing last week to the week before? Name one rhythm in campus life that would fool a week-over-week comparison.</li>
+<li>Find the crime type with the biggest percent change between the last two full months (group by month and <code>Crime Type</code> in R). Would you report it? Apply the small-number test: what are the raw counts behind the percentage?</li>
+<li>In R, count last week's incidents by <code>Crime Type</code> and sort descending. What share of the week is the top type? (<code>mutate(share = n / sum(n))</code>.) Does the "most common incident" match what you'd guess from campus-crime coverage?</li>
+</ol>
+<h2>Starter code (R)</h2>
+<pre><code class="language-r">library(tidyverse)
+library(lubridate)
+
+activity &lt;- read_csv(&quot;https://raw.githubusercontent.com/dwillis/umpd-logs/f76afd5bb978667dbaa16a484d14a475a7db3531/data/all-police-activity.csv&quot;)
+
+week_start &lt;- ymd(&quot;2026-12-21&quot;)
+
+daily &lt;- activity |&gt;
+  mutate(day = as_date(`Date Occurred`)) |&gt;
+  filter(day &gt;= week_start, day &lt; week_start + days(7)) |&gt;
+  count(day, name = &quot;incidents&quot;) |&gt;
+  complete(day = seq(week_start, week_start + days(6), by = &quot;day&quot;),
+           fill = list(incidents = 0))
+
+daily |&gt;
+  summarize(total = sum(incidents),
+            mean_per_day = round(mean(incidents), 1),
+            median_per_day = median(incidents))
+</code></pre>
+<h2>Check your work</h2>
+<p>Your <code>summarize()</code> output should match "This week's numbers" above: total <strong>2</strong>,
+mean <strong>0.3</strong>, median <strong>0</strong>. All values here use <code>round(x, 1)</code>, which
+rounds halves to the nearest even digit — the same rule as R's <code>round()</code>.</p>
+<p><em>Stuck on the concepts? The site's <a href="../../learn/">Learn pages</a> walk through every
+technique used here, with this same dataset.</em></p>
+			</div>
+		</div>
+		<footer class="foot">
+	<div class="foot-inner">
+		<p><strong>UMPD Log</strong> is built by Rachel Logan, with updates from Derek Willis, from the
+		<a href="https://www.umpd.umd.edu/">University of Maryland Police Department</a>'s public activity and arrest logs,
+		scraped every morning. It is not affiliated with UMPD.</p>
+		<p><a href="https://github.com/dwillis/umpd-logs">Source code</a> · <a href="https://github.com/dwillis/umpd-logs/tree/master/data">Raw data (CSV)</a> · © 2022–2026</p>
+	</div>
+</footer>
+	</body>
+</html>
